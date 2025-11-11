@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Clean Detailing | Professional Auto Detailing in Oklahoma City</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5016;
+            --secondary-green: #4a7c2c;
+            --accent-green: #6b9d3e;
+            --light-bg: #f4f6f3;
+            --dark-text: #1a1a1a;
+            --white: #ffffff;
+            --gray: #666666;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* Top Contact Bar */
+        .top-contact-bar {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .top-contact-bar a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .top-contact-bar a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: var(--white);
+            padding: 20px;
+            margin-top: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('Eco-clean-detailing.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-section p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-green);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 3px solid var(--white);
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--white);
+        }
+
+        .cta-button.secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 3px solid var(--white);
+        }
+
+        .cta-button.secondary:hover {
+            background-color: var(--white);
+            color: var(--primary-green);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--secondary-green);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .owner-info {
+            background-color: var(--light-bg);
+            padding: 30px;
+            border-left: 5px solid var(--accent-green);
+        }
+
+        .owner-info h4 {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .owner-info p {
+            font-size: 1rem;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        /* Services Section */
+        .services-section {
+            background-color: var(--light-bg);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-green);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Hours Section */
+        .hours-section {
+            background-color: var(--white);
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hours-box {
+            background-color: var(--light-bg);
+            padding: 40px;
+            border-left: 5px solid var(--accent-green);
+        }
+
+        .hours-box h3 {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            color: var(--dark-text);
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .day {
+            font-weight: 600;
+        }
+
+        .time {
+            color: var(--gray);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: var(--white);
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background-color: var(--light-bg);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .review-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .stars {
+            color: #ffa500;
+            font-size: 1.2rem;
+        }
+
+        .review-body {
+            color: var(--gray);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .show-more-reviews {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .show-more-btn {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 15px 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .show-more-btn:hover {
+            background-color: var(--secondary-green);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-form {
+            background-color: var(--light-bg);
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-green);
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 15px 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-green);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .info-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: var(--light-bg);
+        }
+
+        .info-item h4 {
+            font-size: 1.2rem;
+            color: var(--secondary-green);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .info-item p,
+        .info-item a {
+            color: var(--gray);
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        .info-item a:hover {
+            color: var(--accent-green);
+        }
+
+        /* Map Section */
+        .map-section {
+            background-color: var(--light-bg);
+            padding: 0;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 500px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Square Booking Section */
+        .booking-section {
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .square-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background-color: var(--light-bg);
+            border: 3px solid var(--accent-green);
+        }
+
+        .square-container h3 {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .square-container p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 50px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+            margin-top: 30px;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section {
+                margin-top: 48px;
+            }
+
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-section p {
+                font-size: 1.2rem;
+            }
+
+            .about-content,
+            .hours-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-section p {
+                font-size: 1rem;
+            }
+
+            .top-contact-bar {
+                font-size: 16px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Contact Bar -->
+    <div class="top-contact-bar">
+        <a href="tel:+14059926224">📞 Call Now: (405) 992-6224</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Eco Clean Detailing</h1>
+            <p>Professional Auto Detailing That Restores Pride in Every Ride</p>
+            <div>
+                <a href="#contact" class="cta-button">Get a Quote</a>
+                <a href="tel:+14059926224" class="cta-button secondary">Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2>Our Story</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>From Passion to Profession</h3>
+                    <p>I started detailing with just a vacuum, a bucket, and a passion for clean cars. In one year, I went from helping friends to building a steady list of repeat customers. From pet hair and stains to full odor removal, every job proved that detail matters.</p>
+                </div>
+                <div class="owner-info">
+                    <h4>Meet Todd J. - Manager</h4>
+                    <p>I started my detailing company because I believe every car deserves more than a wash. It deserves care. What began with family and friends grew into a business built on trust, hard work, and attention to detail. My mission is simple: to bring back that new-car feeling and restore pride in every ride.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Interior Detailing</h3>
+                    <p>Deep cleaning, stain removal, and odor elimination to make your interior feel brand new.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Exterior Detailing</h3>
+                    <p>Professional wash, polish, and protection to restore your vehicle's shine and finish.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Pet Hair Removal</h3>
+                    <p>Specialized techniques to completely remove pet hair from all surfaces.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Odor Removal</h3>
+                    <p>Complete odor elimination using professional-grade equipment and techniques.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Stain Treatment</h3>
+                    <p>Expert stain removal from upholstery, carpet, and all interior surfaces.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Full Detail Packages</h3>
+                    <p>Complete interior and exterior detailing for a truly showroom-ready vehicle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hours Section -->
+    <section class="hours-section" id="hours">
+        <div class="container">
+            <h2>Hours & Location</h2>
+            <div class="hours-grid">
+                <div class="hours-box">
+                    <div class="badge">✓ ACCEPTS CREDIT CARDS</div>
+                    <h3>Business Hours</h3>
+                    <ul class="hours-list">
+                        <li><span class="day">Monday - Friday</span><span class="time">7:00 AM - 8:00 PM</span></li>
+                        <li><span class="day">Saturday</span><span class="time">11:00 AM - 5:00 PM</span></li>
+                        <li><span class="day">Sunday</span><span class="time">Closed</span></li>
+                    </ul>
+                </div>
+                <div class="hours-box">
+                    <h3>Visit Us</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--dark-text);">
+                        <strong>14300 N May Ave</strong><br>
+                        Oklahoma City, OK 73134<br>
+                        United States
+                    </p>
+                    <p style="margin-top: 20px;">
+                        <a href="tel:+14059926224" style="color: var(--accent-green); font-size: 1.2rem; font-weight: 600; text-decoration: none;">📞 (405) 992-6224</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <h2>Customer Reviews</h2>
+            <div class="reviews-grid" id="reviewsContainer"></div>
+            <div class="show-more-reviews hidden" id="showMoreContainer">
+                <button class="show-more-btn" id="showMoreBtn" onclick="showMoreReviews()">Show More Reviews</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Square Booking Section -->
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <h2>Book Your Appointment</h2>
+            <div class="square-container">
+                <h3>Schedule Online with Square</h3>
+                <p>Book your detailing appointment quickly and securely through our Square booking system.</p>
+                <!-- REPLACE YOUR_LOCATION_ID WITH YOUR ACTUAL SQUARE LOCATION ID -->
+                <a href="https://square.site/book/YOUR_LOCATION_ID/eco-clean-detailing" class="cta-button" target="_blank">Book on Square</a>
+                <p style="margin-top: 20px; font-size: 0.95rem;">Or call us at <a href="tel:+14059926224" style="color: var(--primary-green); font-weight: 600;">(405) 992-6224</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="info-item">
+                        <h4>Phone</h4>
+                        <a href="tel:+14059926224">(405) 992-6224</a>
+                    </div>
+                    <div class="info-item">
+                        <h4>Address</h4>
+                        <p>14300 N May Ave<br>Oklahoma City, OK 73134<br>United States</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Hours</h4>
+                        <p>Mon-Fri: 7:00 AM - 8:00 PM<br>Saturday: 11:00 AM - 5:00 PM<br>Sunday: Closed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://www.yelp.com/biz/eco-clean-detailing-oklahoma-city" target="_blank">Yelp</a>
+                <a href="https://maps.apple.com/place?place-id=ID0FEA432B631FC4A&address=14300+N+May+Ave%2C+Oklahoma+City%2C+OK++73134%2C+United+States&coordinate=35.6160722%2C-97.5663642&name=Eco+clean+detailing&_provider=9902" target="_blank">Apple Maps</a>
+                <a href="tel:+14059926224">Call Us</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Eco Clean Detailing. All rights reserved. | Owned and operated by Todd J.</p>
+                <p style="margin-top: 10px;">Professional Auto Detailing in Oklahoma City, OK</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reviews Array - Easy to add more reviews here
+        const reviews = [
+            { name: "Review 1", rating: 5, body: "" },
+        
+        ];
+
+        let reviewsShown = 6;
+        const reviewsPerLoad = 6;
+
+        function renderReviews() {
+            const container = document.getElementById('reviewsContainer');
+            const showMoreContainer = document.getElementById('showMoreContainer');
+            const showMoreBtn = document.getElementById('showMoreBtn');
+            
+            container.innerHTML = '';
+            
+            const reviewsToShow = reviews.slice(0, reviewsShown);
+            reviewsToShow.forEach(review => {
+                const reviewCard = document.createElement('div');
+                reviewCard.className = 'review-card';
+                
+                const stars = '★'.repeat(review.rating);
+                
+                reviewCard.innerHTML = `
+                    <div class="review-header">
+                        <div class="review-name">${review.name}</div>
+                        <div class="stars">${stars}</div>
+                    </div>
+                    ${review.body ? `<div class="review-body">${review.body}</div>` : ''}
+                `;
+                
+                container.appendChild(reviewCard);
+            });
+            
+            const remainingReviews = reviews.length - reviewsShown;
+            if (remainingReviews > 0) {
+                showMoreContainer.classList.remove('hidden');
+                const nextBatch = Math.min(remainingReviews, reviewsPerLoad);
+                showMoreBtn.textContent = `Show ${nextBatch} More (Total ${remainingReviews})`;
+            } else {
+                showMoreContainer.classList.add('hidden');
+            }
+        }
+
+        function showMoreReviews() {
+            reviewsShown += reviewsPerLoad;
+            renderReviews();
+        }
+
+        // Initialize reviews on page load
+        document.addEventListener('DOMContentLoaded', renderReviews);
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
